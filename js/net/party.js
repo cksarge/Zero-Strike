@@ -56,7 +56,7 @@ export class PartyManager {
     if (this.party?.id === id) return this.party;
     if (this.party) this.leave(true);
     const me = this.app.me();
-    const room = new Room(this.app.api.sb, 'jps-party-' + id, me, { name: me.name, elo: me.elo, char: me.char, t: Date.now() });
+    const room = new Room(this.app.api.sb, 'zs-party-' + id, me, { name: me.name, elo: me.elo, char: me.char, t: Date.now() });
     room.onSync(() => this.emit());
     room.on('queue', (d) => { if (!this.isLeader) { this.searching = d; this.app.ui.partySearching?.(d); this.emit(); } });
     room.on('cancel', () => { if (!this.isLeader) { this.searching = null; this.app.ui.partySearching?.(null); this.emit(); } });

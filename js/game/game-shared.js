@@ -11,4 +11,4 @@ export const BOT_SMGS = ['vex', 'kestrel', 'breacher', 'sparrow', 'hornet', 'mak
 export const BOT_NADES = ['he', 'smoke', 'flash', 'fire', 'mine', 'he'];
 // Half the thrown model's thickness (models are scaled ×1.6 in flight), so it rests on the floor.
 export const NADE_REST = { he: 0.067, flash: 0.047, smoke: 0.051, fire: 0.05, decoy: 0.045, gl: 0.035 };
-export const loadoutKey = (mode) => 'jps_loadout_' + (econFor(mode) ? 'bomb' : 'free');
+export const loadoutKey = (mode) => 'zs_loadout_' + (econFor(mode) ? 'bomb' : 'free');

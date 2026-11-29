@@ -5,4 +5,4 @@
 - [Versioning](versioning.md) — every change bumps GAME_VERSION (MAJOR.Minor.patch) + CHANGELOG.md entry
 - [GitHub branch rule](github-branch-rule.md) — main needs PRs for others; our direct pushes bypass it, keep pushing to main
 - [Online testing is the user's](online-testing-by-user.md) — user tests new features online themselves; don't push an online test pass
-- [The game recently got renamed](rename.md) — the game recently got renamed from John-Paul Simulator to Battle World
+- [The game is called Zero Strike](rename.md) — final name since 2026-11-29; no older names anywhere

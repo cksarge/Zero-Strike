@@ -32,7 +32,7 @@ const cellOf = (p) => [Math.floor(p.pos.x / CELL), Math.floor(p.pos.z / CELL)];
 const inRect = (p, r) => { const [x, y] = cellOf(p); return x >= r[0] && x <= r[2] && y >= r[1] && y <= r[3]; };
 const inZone = (p, z) => inRect(p, COURSE_ZONES[z]);
 const TARGETS = [[33, 13], [31, 16], [34, 18]];
-const LOADOUT_KEY = 'jps_loadout_free'; // the last loadout for modes with free buying (game.js loadoutKey)
+const LOADOUT_KEY = 'zs_loadout_free'; // the last loadout for modes with free buying (game.js loadoutKey)
 const CRACKED = [[22, 14], [23, 14], [24, 14], [25, 14]];
 const strip = (t) => { const p = t.lp; p.inv.primary = null; p.armor = 0; p.helmet = false; t.g.selectSlot(p, 'secondary'); };
 const hasKit = (t) => WEAPONS[t.lp.inv.primary]?.type === 'rifle' && t.lp.armor >= 100;
@@ -181,7 +181,7 @@ export class Tutorial {
     this.done = true;
     this.marker.visible = false;
     this.g.hud.el.tut?.classList.add('hidden');
-    try { localStorage.setItem('jps_tutorial_done', '1'); localStorage.setItem('jps_tutorial_seen', '1'); } catch { /* ignore */ }
+    try { localStorage.setItem('zs_tutorial_done', '1'); localStorage.setItem('zs_tutorial_seen', '1'); } catch { /* ignore */ }
     sfx.win();
     const g = this.g, app = g.app;
     setTimeout(() => g.running && g.hud.showTutorialDone((pick) => {
@@ -291,7 +291,7 @@ export class Tutorial {
     const g = this.g;
     if (!!g.settings.keepLoadout !== this.keep0) {
       g.settings.keepLoadout = this.keep0;
-      try { localStorage.setItem('jps_settings', JSON.stringify(g.settings)); } catch { /* ignore */ }
+      try { localStorage.setItem('zs_settings', JSON.stringify(g.settings)); } catch { /* ignore */ }
     }
     try { if (this.loadout0 === null) localStorage.removeItem(LOADOUT_KEY); else localStorage.setItem(LOADOUT_KEY, this.loadout0); } catch { /* ignore */ }
   }

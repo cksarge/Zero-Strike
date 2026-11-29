@@ -12,6 +12,8 @@ import { WORLD_EVENTS } from './recorder.js';
 import { switchSlot, bestSlot } from './combat.js';
 import { FFA_WEAPONS, FFA_NADES, BOT_TDM_WEAPONS } from './game-shared.js';
 
+const IDLE_RESEND = 1000; // ms between position updates for a player who isn't moving or aiming
+
 // Game: match events every client applies, networking, and disconnects, reconnects and host handover. Installed on Game by mixin().
 export class GameNet {
   // ───────────────────────── events (all clients) ─────────────────────────
@@ -595,20 +597,28 @@ export class GameNet {
     }
   }
 
+  // Each realtime message counts against the Supabase quota for every player who receives it, so this
+  // only sends when it matters: never to an empty room (just us and bots, no spectators), and a player
+  // standing still is only resent once a second as a keepalive.
   netSend(dt) {
     this.sendT -= dt;
     if (this.sendT > 0) return;
     this.sendT = this.sendInterval();
-    const list = [];
+    if ((this.net.members?.().length ?? 2) < 2) { for (const sh of this.outShots.values()) sh.length = 0; return; }
+    const now = performance.now(), sent = (this.lastSent ||= new Map()), list = [];
     for (const p of this.players.values()) {
       if (p.owner !== this.localId) continue;
       const e = { id: p.id };
       if (p.alive) {
         e.p = [+p.pos.x.toFixed(2), +p.pos.y.toFixed(2), +p.pos.z.toFixed(2)];
         e.y = +p.yaw.toFixed(3); e.pi = +p.pitch.toFixed(3); e.c = +p.crouch.toFixed(2); e.w = p.weaponId; e.g = p.onGround ? 1 : 0;
-      }
+        const key = `${e.p}|${e.y}|${e.pi}|${e.c}|${e.w}|${e.g}`, last = sent.get(p.id);
+        if (last?.key === key && now - last.t < IDLE_RESEND) delete e.p;
+        else sent.set(p.id, { key, t: now });
+      } else sent.delete(p.id);
       const sh = this.outShots.get(p.id);
       if (sh && sh.length) { e.sh = sh; this.outShots.set(p.id, []); }
+      if (e.sh && !e.p) e.w = p.weaponId; // shots are checked against the weapon that fired them
       if (e.p || e.sh) list.push(e);
     }
     if (list.length) this.net.send('S', { list });

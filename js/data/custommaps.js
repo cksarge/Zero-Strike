@@ -105,7 +105,7 @@ export function payloadRow(def) {
 }
 
 // ───────────── this browser's copies ─────────────
-const DL_KEY = 'jps_custom_maps', FEAT_KEY = 'jps_featured_maps';
+const DL_KEY = 'zs_custom_maps', FEAT_KEY = 'zs_featured_maps';
 const read = (k) => { try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch { return {}; } };
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage full */ } };
 

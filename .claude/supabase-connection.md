@@ -1,6 +1,6 @@
 ---
 name: supabase-connection
-description: "How WebStorm connects to the John-Paul Simulator Supabase DB (IPv4 session pooler, us-west-1)"
+description: "How WebStorm connects to the Zero Strike Supabase DB (IPv4 session pooler, us-west-1)"
 metadata:
   node_type: memory
   type: reference

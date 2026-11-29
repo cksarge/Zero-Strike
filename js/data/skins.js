@@ -123,7 +123,7 @@ export const CALLING_CARDS = {
   developer: { name: 'Developer', rarity: 'developer', colors: ['#04070c', '#00e5ff', '#7cffb2'], motif: 'code', awarded: 'Helped write the game’s code: a GitHub collaborator, or had a pull request merged' },
   // Also given automatically (supabase/schema.sql, award_moderator_card) to new moderators and to anyone
   // with 3 reports that a moderator acted on.
-  moderator: { name: 'Moderator', rarity: 'moderator', colors: ['#0c0714', '#c49bff', '#ffd23f'], motif: 'shield', awarded: 'Became a Battle World moderator, or sent in 3 player reports that were acted on' },
+  moderator: { name: 'Moderator', rarity: 'moderator', colors: ['#0c0714', '#c49bff', '#ffd23f'], motif: 'shield', awarded: 'Became a Zero Strike moderator, or sent in 3 player reports that were acted on' },
 };
 
 // Season-end rank cards: when a season ends, everyone who played ranked in it gets the card for the

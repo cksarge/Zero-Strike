@@ -46,7 +46,7 @@ export async function disableOffline() {
   for (const reg of await navigator.serviceWorker.getRegistrations()) {
     if (new URL(reg.active?.scriptURL || reg.installing?.scriptURL || 'x:', location.href).pathname.endsWith('/sw.js')) await reg.unregister();
   }
-  for (const key of await caches.keys()) if (key.startsWith('jps-offline-')) await caches.delete(key);
+  for (const key of await caches.keys()) if (key.includes('-offline-')) await caches.delete(key);
 }
 
 // Keeps the browser in line with the setting (e.g. turned off in another tab).

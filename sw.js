@@ -6,14 +6,14 @@
 //   version and the saved copy is refreshed as they play.
 // - jsDelivr files are pinned to exact versions, so the saved copy is used straight away.
 // - Accounts, matchmaking and Cloudflare's bot check are never cached; they need the internet.
-const CACHE = 'jps-offline-v1';
+const CACHE = 'zs-offline-v1';
 const CDN = 'https://cdn.jsdelivr.net/';
 
 self.addEventListener('install', () => self.skipWaiting());
 
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
-    for (const key of await caches.keys()) if (key.startsWith('jps-offline-') && key !== CACHE) await caches.delete(key);
+    for (const key of await caches.keys()) if (key.includes('-offline-') && key !== CACHE) await caches.delete(key);
     await self.clients.claim();
   })());
 });

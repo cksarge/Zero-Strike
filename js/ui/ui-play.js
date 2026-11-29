@@ -134,7 +134,7 @@ export class PlayScreens {
     const z = this.zmb, app = this.app;
     if (!MAPS[z.map] || z.map === 'draft') z.map = 'harbor';
     let best = {};
-    try { best = JSON.parse(localStorage.getItem('jps_zombies_best') || '{}'); } catch { /* ignore */ }
+    try { best = JSON.parse(localStorage.getItem('zs_zombies_best') || '{}'); } catch { /* ignore */ }
     const party = app.party, inParty = !!party?.inParty;
     return `
       <div class="m-zombies">

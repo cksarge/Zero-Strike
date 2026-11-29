@@ -335,9 +335,10 @@ export class Game {
     return this.sendInterval() * 1000 * 1.6 + 30;
   }
 
+  // Position updates per second. Remote players are smoothed between updates (interpDelay), so 10-12
+  // looks the same as more; every update costs a realtime message per player receiving it.
   sendInterval() {
-    const humans = this.expectedHumans.length;
-    return humans <= 2 ? 1 / 20 : humans <= 4 ? 1 / 15 : 1 / 10;
+    return this.expectedHumans.length <= 4 ? 1 / 12 : 1 / 10;
   }
 
   // ───────────────────────── local player ─────────────────────────
@@ -582,7 +583,7 @@ export class Game {
   // the three presets only change when you save over them.
   toggleKeepLoadout() {
     this.settings.keepLoadout = !this.settings.keepLoadout;
-    try { localStorage.setItem('jps_settings', JSON.stringify(this.settings)); } catch { /* ignore */ }
+    try { localStorage.setItem('zs_settings', JSON.stringify(this.settings)); } catch { /* ignore */ }
     this.hud.info(this.settings.keepLoadout ? 'Keep loadout ON — your last loadout is re-equipped automatically' : 'Keep loadout OFF', 2.5);
     this.hud.refreshBuy();
   }
@@ -1051,8 +1052,8 @@ export class Game {
     let eloChange = 0;
     if (this.zombies && !this.spectator) {
       try {
-        const best = JSON.parse(localStorage.getItem('jps_zombies_best') || '{}');
-        if (wave > (best[this.mapDef.id] || 0)) { best[this.mapDef.id] = wave; localStorage.setItem('jps_zombies_best', JSON.stringify(best)); }
+        const best = JSON.parse(localStorage.getItem('zs_zombies_best') || '{}');
+        if (wave > (best[this.mapDef.id] || 0)) { best[this.mapDef.id] = wave; localStorage.setItem('zs_zombies_best', JSON.stringify(best)); }
       } catch { /* ignore */ }
     }
     const score = this.zombies ? `Wave ${wave}`

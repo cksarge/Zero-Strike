@@ -71,11 +71,11 @@ export function detectPreset(engine) {
 }
 
 export function loadSettings() {
-  try { return { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem('jps_settings') || '{}') }; }
+  try { return { ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem('zs_settings') || '{}') }; }
   catch { return { ...DEFAULT_SETTINGS }; }
 }
 export function saveSettings(s) {
-  try { localStorage.setItem('jps_settings', JSON.stringify(s)); } catch { /* storage unavailable */ }
+  try { localStorage.setItem('zs_settings', JSON.stringify(s)); } catch { /* storage unavailable */ }
 }
 
 // Owns the single WebGL context, post-processing chain, and per-map lighting.
