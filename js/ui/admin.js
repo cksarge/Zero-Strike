@@ -77,7 +77,7 @@ const LINKED_PAGES = new Set(['player', 'match']);
 // Quick reasons for the ban / mute / warn dialogs. Picking one fills the reason box; it can still be edited.
 const BAN_REASONS = ['Cheating', 'Hacking / exploits', 'Team killing / griefing', 'Harassment', 'Hate speech', 'Inappropriate name', 'Ban evasion'];
 const MUTE_REASONS = ['Spam', 'Harassment', 'Hate speech', 'Inappropriate language'];
-const SAVED_SECTION = 'jps-admin-section';
+const SAVED_SECTION = 'zs-admin-section';
 // Cheat flag kinds (js/game/anticheat.js). The second group is found by the player's own game.
 const FLAG_KINDS = {
   speed: 'Moving too fast', wall_shot: 'Kills through walls', fire_rate: 'Firing too fast', money: 'Impossible purchase', round: 'Impossible round result',

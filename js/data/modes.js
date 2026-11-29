@@ -189,7 +189,7 @@ export function goalText(mode) {
 export function nextMap(modeId) {
   const pool = MODES[modeId].maps;
   let i = 0;
-  try { i = (Number(localStorage.getItem('jps_rot_' + modeId)) || 0) % pool.length; localStorage.setItem('jps_rot_' + modeId, String(i + 1)); }
+  try { i = (Number(localStorage.getItem('zs_rot_' + modeId)) || 0) % pool.length; localStorage.setItem('zs_rot_' + modeId, String(i + 1)); }
   catch { i = Math.floor(Math.random() * pool.length); }
   return pool[i];
 }

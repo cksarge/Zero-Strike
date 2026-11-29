@@ -141,38 +141,38 @@ function build(key, fn) {
 }
 
 // ───── bones ─────
-function thigh(side, bw) {
-  put('pants', limb([[0.054, -0.47], [0.06, -0.4], [0.07, -0.26], [0.08, -0.12], [0.086, -0.03], [0.078, 0.02], [0.05, 0.06]]), 0, 0, 0, { sx: bw, sz: 1.08 });
+function thigh(side, bodyW) {
+  put('pants', limb([[0.054, -0.47], [0.06, -0.4], [0.07, -0.26], [0.08, -0.12], [0.086, -0.03], [0.078, 0.02], [0.05, 0.06]]), 0, 0, 0, { sx: bodyW, sz: 1.08 });
   // Cargo pocket with its flap on the outside of the thigh.
-  put('pants', rbox(0.022, 0.1, 0.095, 0.008), side * 0.078 * bw, -0.23, 0.005);
-  put('pants', rbox(0.026, 0.026, 0.1, 0.008), side * 0.08 * bw, -0.18, 0.005);
-  put('strap', rbox(0.012, 0.012, 0.012, 0.004), side * 0.094 * bw, -0.19, -0.03);
+  put('pants', rbox(0.022, 0.1, 0.095, 0.008), side * 0.078 * bodyW, -0.23, 0.005);
+  put('pants', rbox(0.026, 0.026, 0.1, 0.008), side * 0.08 * bodyW, -0.18, 0.005);
+  put('strap', rbox(0.012, 0.012, 0.012, 0.004), side * 0.094 * bodyW, -0.19, -0.03);
 }
-function shin(side, bw) {
-  put('pants', limb([[0.05, -0.33], [0.052, -0.28], [0.058, -0.18], [0.061, -0.07], [0.058, 0.0], [0.054, 0.04]]), 0, 0, 0, { sx: bw, sz: 1.06 });
+function shin(side, bodyW) {
+  put('pants', limb([[0.05, -0.33], [0.052, -0.28], [0.058, -0.18], [0.061, -0.07], [0.058, 0.0], [0.054, 0.04]]), 0, 0, 0, { sx: bodyW, sz: 1.06 });
   // Knee pad with its strap.
-  put('pad', rbox(0.11 * bw, 0.115, 0.05, 0.022), 0, -0.025, -0.052, { rx: 0.08 });
-  put('strap', new THREE.CylinderGeometry(0.062, 0.062, 0.022, 18, 1, true), 0, -0.085, 0, { sx: bw, sz: 1.06 });
+  put('pad', rbox(0.11 * bodyW, 0.115, 0.05, 0.022), 0, -0.025, -0.052, { rx: 0.08 });
+  put('strap', new THREE.CylinderGeometry(0.062, 0.062, 0.022, 18, 1, true), 0, -0.085, 0, { sx: bodyW, sz: 1.06 });
   // Boot: side profile with a rubber sole, laces and a padded collar.
   const w = 0.112;
   put('boots', profGeo([[0.075, -0.455], [-0.15, -0.455], [-0.18, -0.44], [-0.182, -0.42], [-0.145, -0.396], [-0.07, -0.376], [-0.055, -0.3], [0.062, -0.3], [0.072, -0.38], [0.082, -0.43]], w, { bevel: 0.012, bs: 3 }));
   put('sole', profGeo([[0.087, -0.47], [-0.16, -0.47], [-0.192, -0.456], [-0.186, -0.448], [0.087, -0.448]], w + 0.008, { bevel: 0.004 }));
   for (let i = 0; i < 4; i++) put('strap', rbox(0.06, 0.006, 0.01, 0.002), 0, -0.395 + i * 0.024, -0.072 - (3 - i) * 0.012 + 0.012, { rx: -0.5 });
-  put('boots', new THREE.TorusGeometry(0.058, 0.012, 8, 20), 0, -0.3, 0.004, { rx: Math.PI / 2, sx: bw });
+  put('boots', new THREE.TorusGeometry(0.058, 0.012, 8, 20), 0, -0.3, 0.004, { rx: Math.PI / 2, sx: bodyW });
 }
-function pelvis(bw) {
-  put('pants', taper(rbox(0.36 * bw, 0.21, 0.225, 0.07), (y) => [0.94 + 0.06 * sstep(-0.1, 0.1, y), 1]), 0, 0.98, 0);
-  put('strap', rbox(0.385 * bw, 0.05, 0.245, 0.02), 0, 1.07, 0);
+function pelvis(bodyW) {
+  put('pants', taper(rbox(0.36 * bodyW, 0.21, 0.225, 0.07), (y) => [0.94 + 0.06 * sstep(-0.1, 0.1, y), 1]), 0, 0.98, 0);
+  put('strap', rbox(0.385 * bodyW, 0.05, 0.245, 0.02), 0, 1.07, 0);
   put('metal', rbox(0.05, 0.036, 0.012, 0.004), 0, 1.07, -0.124);
   for (const s of [-1, 1]) {
-    put('vest', rbox(0.055, 0.075, 0.07, 0.012), s * 0.185 * bw, 1.03, 0.03);
-    put('vest', rbox(0.06, 0.022, 0.074, 0.008), s * 0.186 * bw, 1.07, 0.03);
+    put('vest', rbox(0.055, 0.075, 0.07, 0.012), s * 0.185 * bodyW, 1.03, 0.03);
+    put('vest', rbox(0.06, 0.022, 0.074, 0.008), s * 0.186 * bodyW, 1.07, 0.03);
   }
 }
-function torso(bw, vest, glow, zombie) {
+function torso(bodyW, vest, glow, zombie) {
   // Chest wider than the waist; shoulders, collar and neck.
-  put('top', taper(rbox(0.4 * bw, 0.5, 0.24, 0.07), (y) => { const t = sstep(-0.25, 0.12, y); return [0.85 + 0.15 * t, 0.9 + 0.1 * t]; }), 0, 0.27, 0);
-  for (const s of [-1, 1]) put('top', new THREE.SphereGeometry(0.078, 16, 12), s * 0.19 * bw, 0.45, 0, { sx: 1.05, sy: 0.9 });
+  put('top', taper(rbox(0.4 * bodyW, 0.5, 0.24, 0.07), (y) => { const t = sstep(-0.25, 0.12, y); return [0.85 + 0.15 * t, 0.9 + 0.1 * t]; }), 0, 0.27, 0);
+  for (const s of [-1, 1]) put('top', new THREE.SphereGeometry(0.078, 16, 12), s * 0.19 * bodyW, 0.45, 0, { sx: 1.05, sy: 0.9 });
   put('top', new THREE.CylinderGeometry(0.066, 0.08, 0.05, 22), 0, 0.535, 0.008);
   put('top', new THREE.TorusGeometry(0.066, 0.01, 6, 22), 0, 0.56, 0.008, { rx: Math.PI / 2 });
   put('skin', new THREE.CylinderGeometry(0.054, 0.06, 0.13, 16), 0, 0.565, 0.01);
@@ -180,46 +180,46 @@ function torso(bw, vest, glow, zombie) {
   if (vest === 'plate') {
     backZ = 0.152;
     // Plate carrier: front and back plate bags, cummerbund, shoulder straps, pouches and webbing.
-    put('vest', rbox(0.36 * bw, 0.33, 0.055, 0.018), 0, 0.31, -0.124);
-    put('vest', rbox(0.36 * bw, 0.35, 0.055, 0.018), 0, 0.31, 0.124);
-    put('vest', rbox(0.43 * bw, 0.13, 0.27, 0.04), 0, 0.15, 0);
-    for (const s of [-1, 1]) put('vest', rbox(0.075, 0.03, 0.27, 0.012), s * 0.115 * bw, 0.5, 0);
+    put('vest', rbox(0.36 * bodyW, 0.33, 0.055, 0.018), 0, 0.31, -0.124);
+    put('vest', rbox(0.36 * bodyW, 0.35, 0.055, 0.018), 0, 0.31, 0.124);
+    put('vest', rbox(0.43 * bodyW, 0.13, 0.27, 0.04), 0, 0.15, 0);
+    for (const s of [-1, 1]) put('vest', rbox(0.075, 0.03, 0.27, 0.012), s * 0.115 * bodyW, 0.5, 0);
     for (let i = -1; i <= 1; i++) {
-      put('vest', rbox(0.074, 0.1, 0.045, 0.012), i * 0.085 * bw, 0.2, -0.165);
-      put('vest', rbox(0.078, 0.028, 0.05, 0.01), i * 0.085 * bw, 0.252, -0.167);
-      put('strap', rbox(0.016, 0.03, 0.006, 0.003), i * 0.085 * bw, 0.232, -0.193);
+      put('vest', rbox(0.074, 0.1, 0.045, 0.012), i * 0.085 * bodyW, 0.2, -0.165);
+      put('vest', rbox(0.078, 0.028, 0.05, 0.01), i * 0.085 * bodyW, 0.252, -0.167);
+      put('strap', rbox(0.016, 0.03, 0.006, 0.003), i * 0.085 * bodyW, 0.232, -0.193);
     }
-    put('vest', rbox(0.17 * bw, 0.07, 0.03, 0.01), 0, 0.37, -0.164);
-    for (const y of [0.29, 0.43]) put('strap', rbox(0.32 * bw, 0.008, 0.006, 0.002), 0, y, -0.153);
-    for (const y of [0.24, 0.3, 0.36, 0.42]) put('strap', rbox(0.3 * bw, 0.008, 0.006, 0.002), 0, y, 0.153);
-    put('vest', rbox(0.22 * bw, 0.22, 0.045, 0.02), 0, 0.29, 0.17);
+    put('vest', rbox(0.17 * bodyW, 0.07, 0.03, 0.01), 0, 0.37, -0.164);
+    for (const y of [0.29, 0.43]) put('strap', rbox(0.32 * bodyW, 0.008, 0.006, 0.002), 0, y, -0.153);
+    for (const y of [0.24, 0.3, 0.36, 0.42]) put('strap', rbox(0.3 * bodyW, 0.008, 0.006, 0.002), 0, y, 0.153);
+    put('vest', rbox(0.22 * bodyW, 0.22, 0.045, 0.02), 0, 0.29, 0.17);
     // Radio on the left hip with its antenna.
-    put('vest', rbox(0.05, 0.12, 0.07, 0.012), -0.235 * bw, 0.2, 0.03);
-    rod('strap', [-0.235 * bw, 0.26, 0.05], [-0.22 * bw, 0.56, 0.1], 0.004);
+    put('vest', rbox(0.05, 0.12, 0.07, 0.012), -0.235 * bodyW, 0.2, 0.03);
+    rod('strap', [-0.235 * bodyW, 0.26, 0.05], [-0.22 * bodyW, 0.56, 0.1], 0.004);
   } else if (vest === 'rig') {
     // Chest rig: mag pouches with the mags showing, shoulder straps and an X across the back.
-    put('vest', rbox(0.36 * bw, 0.15, 0.05, 0.016), 0, 0.2, -0.138);
+    put('vest', rbox(0.36 * bodyW, 0.15, 0.05, 0.016), 0, 0.2, -0.138);
     for (const x of [-0.12, -0.04, 0.04, 0.12]) {
-      put('vest', rbox(0.066, 0.11, 0.046, 0.012), x * bw, 0.24, -0.17);
-      put('gunmetal', rbox(0.03, 0.03, 0.022, 0.004), x * bw, 0.305, -0.17);
+      put('vest', rbox(0.066, 0.11, 0.046, 0.012), x * bodyW, 0.24, -0.17);
+      put('gunmetal', rbox(0.03, 0.03, 0.022, 0.004), x * bodyW, 0.305, -0.17);
     }
-    for (const s of [-1, 1]) put('strap', rbox(0.05, 0.3, 0.02, 0.008), s * 0.12 * bw, 0.38, -0.125, { rx: 0.12 });
+    for (const s of [-1, 1]) put('strap', rbox(0.05, 0.3, 0.02, 0.008), s * 0.12 * bodyW, 0.38, -0.125, { rx: 0.12 });
     for (const s of [-1, 1]) put('strap', rbox(0.05, 0.46, 0.02, 0.008), 0, 0.3, 0.126, { rz: s * 0.62 });
-    put('strap', rbox(0.42 * bw, 0.035, 0.262, 0.012), 0, 0.14, 0);
+    put('strap', rbox(0.42 * bodyW, 0.035, 0.262, 0.012), 0, 0.14, 0);
   } else {
     // Shirt: chest pockets with flaps and a button placket.
     for (const s of [-1, 1]) {
-      put('top', rbox(0.09, 0.095, 0.018, 0.006), s * 0.085 * bw, 0.35, -0.117);
-      put('top', rbox(0.095, 0.028, 0.024, 0.006), s * 0.085 * bw, 0.395, -0.118);
+      put('top', rbox(0.09, 0.095, 0.018, 0.006), s * 0.085 * bodyW, 0.35, -0.117);
+      put('top', rbox(0.095, 0.028, 0.024, 0.006), s * 0.085 * bodyW, 0.395, -0.118);
     }
     put('top', rbox(0.026, 0.42, 0.014, 0.005), 0, 0.27, -0.116);
   }
   // Team patch on the back.
-  put('team', rbox(0.12, 0.08, 0.012, 0.004), 0.1 * bw, 0.42, backZ);
-  if (glow) for (const s of [-1, 1]) put('glow', rbox(0.012, 0.36, 0.06, 0.004), s * 0.205 * bw, 0.27, -0.06);
+  put('team', rbox(0.12, 0.08, 0.012, 0.004), 0.1 * bodyW, 0.42, backZ);
+  if (glow) for (const s of [-1, 1]) put('glow', rbox(0.012, 0.36, 0.06, 0.004), s * 0.205 * bodyW, 0.27, -0.06);
   if (zombie) {
-    put('rot', rbox(0.16, 0.12, 0.012, 0.004), -0.08 * bw, 0.2, -0.125);
-    put('rot', rbox(0.1, 0.08, 0.012, 0.004), 0.11 * bw, 0.36, -0.125);
+    put('rot', rbox(0.16, 0.12, 0.012, 0.004), -0.08 * bodyW, 0.2, -0.125);
+    put('rot', rbox(0.1, 0.08, 0.012, 0.004), 0.11 * bodyW, 0.36, -0.125);
   }
 }
 function upperArm(side) {
@@ -430,7 +430,7 @@ export class CharacterModel {
     const s = match ? MATCH_SCALE : c.height || 1;
     this.scale = s;
     this.body.scale.setScalar(s);
-    const bw = match ? 1 : c.build === 'heavy' ? 1.14 : c.build === 'slim' ? 0.9 : 1;
+    const bodyW = match ? 1 : c.build === 'heavy' ? 1.14 : c.build === 'slim' ? 0.9 : 1;
     // The undead (zombies mode, infected players): glowing eyes, torn shirt, arms reaching forward.
     this.zombie = c.zombie || null;
     const z = this.zombie;
@@ -458,23 +458,23 @@ export class CharacterModel {
     this.legs = [];
     for (const side of [-1, 1]) {
       const hip = new THREE.Group();
-      hip.position.set(0.1 * side * bw, 0.93, 0);
-      attach(hip, `thigh${side}|${bw}`, () => thigh(side, bw));
+      hip.position.set(0.1 * side * bodyW, 0.93, 0);
+      attach(hip, `thigh${side}|${bodyW}`, () => thigh(side, bodyW));
       const knee = new THREE.Group();
       knee.position.set(0, -0.46, 0);
-      attach(knee, `shin${side}|${bw}`, () => shin(side, bw));
+      attach(knee, `shin${side}|${bodyW}`, () => shin(side, bodyW));
       hip.add(knee);
       hip.userData.knee = knee;
       this.body.add(hip);
       this.legs.push(hip);
     }
-    attach(this.body, `pelvis|${bw}`, () => pelvis(bw));
+    attach(this.body, `pelvis|${bodyW}`, () => pelvis(bodyW));
 
     // torso
     this.torso = new THREE.Group();
     this.torso.position.set(0, 1.06, 0);
     this.body.add(this.torso);
-    attach(this.torso, `torso|${bw}|${c.vest}|${!!outfit?.glow}|${!!z}`, () => torso(bw, c.vest, !!outfit?.glow, !!z));
+    attach(this.torso, `torso|${bodyW}|${c.vest}|${!!outfit?.glow}|${!!z}`, () => torso(bodyW, c.vest, !!outfit?.glow, !!z));
 
     // head
     this.head = new THREE.Group();
@@ -493,7 +493,7 @@ export class CharacterModel {
     this.arms = [];
     for (const side of [-1, 1]) {
       const sh = new THREE.Group();
-      sh.position.set(0.25 * side * bw, 0.46, 0);
+      sh.position.set(0.25 * side * bodyW, 0.46, 0);
       attach(sh, `upper${side}`, () => upperArm(side));
       const elbow = new THREE.Group();
       elbow.position.set(0, -0.28, 0);

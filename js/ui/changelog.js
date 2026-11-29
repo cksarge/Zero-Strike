@@ -4,7 +4,7 @@
 import { GAME_VERSION, GITHUB_REPO } from '../config.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const COMMIT_KEY = 'jps_latest_commit';
+const COMMIT_KEY = 'zs_latest_commit';
 // GitHub allows 60 unauthenticated API calls an hour per address, so the answer is reused for a while.
 const COMMIT_TTL = 10 * 60 * 1000;
 

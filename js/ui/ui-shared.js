@@ -18,7 +18,7 @@ export const LOBBY_MODES = [...OFFLINE_MODES, ...PARTY_MODES, 'zombies'];
 // Official maps, then featured community maps, then maps downloaded to this device (the test draft never).
 export const playMaps = () => Object.values(MAPS).filter((m) => !m.training && m.id !== 'draft').sort((a, b) => (!!a.custom - !!b.custom) || (!!b.featured - !!a.featured));
 export const RESEND_COOLDOWN = 60; // seconds between auth emails (matches Supabase's default per-user limit)
-export const COOLDOWN_KEY = 'jps_email_sent_at';
+export const COOLDOWN_KEY = 'zs_email_sent_at';
 export const NAV = [
   ['play', 'Play', 'Queue up or fight bots'],
   ['season', 'Season', 'Reward track and challenges'],

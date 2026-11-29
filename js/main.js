@@ -1,3 +1,4 @@
+import './net/migrate.js'; // must stay first: moves saved data to the current storage names before anything reads it
 import { Engine, loadSettings, saveSettings, detectPreset, PRESETS } from './engine/engine.js';
 import { UI } from './ui/ui.js';
 import { Game } from './game/game.js';
@@ -31,7 +32,7 @@ class App {
   async init() {
     step(10, 'Loading settings');
     // Nothing saved yet means the game has never run on this device: graphics get auto-detected.
-    try { this.firstRun = !localStorage.getItem('jps_settings'); } catch { this.firstRun = false; }
+    try { this.firstRun = !localStorage.getItem('zs_settings'); } catch { this.firstRun = false; }
     // A device that has never run the game asks new players to agree to the terms (see ui/legal.js).
     if (this.firstRun) markNewDevice();
     this.settings = loadSettings();
@@ -108,7 +109,7 @@ class App {
         if (/fetch|network|load failed/i.test(e.message)) return this.offlineGuest();
         this.ui.showAuth(); this.ui.toast(e.message, 'bad');
       });
-      if (confirmed) this.ui.toast('Email confirmed — welcome to Battle World!', 'good');
+      if (confirmed) this.ui.toast('Email confirmed — welcome to Zero Strike!', 'good');
     } else if (linkError) this.ui.showAuth('login', { text: linkError });
     else if (confirmed) this.ui.showAuth('login', { text: 'Email confirmed. Sign in to continue.', good: true });
     else this.ui.showAuth();
@@ -148,7 +149,7 @@ class App {
     el.innerHTML = `<div class="pad-gate-card">
       <svg class="pad-gate-icon" viewBox="0 0 120 72" aria-hidden="true"><path d="M30 10h60c14 0 22 10 26 30s-2 30-12 30c-8 0-12-6-18-14H34c-6 8-10 14-18 14C6 70 0 60 4 40S16 10 30 10z" fill="none" stroke="currentColor" stroke-width="4"/><path d="M30 28v20M20 38h20" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="84" cy="30" r="4.5" fill="currentColor"/><circle cx="96" cy="40" r="4.5" fill="currentColor"/><circle cx="72" cy="40" r="4.5" fill="currentColor"/><circle cx="84" cy="50" r="4.5" fill="currentColor"/></svg>
       <h1>Connect a controller</h1>
-      <p>Battle World can't be played with touch controls. Pair a Bluetooth controller (Xbox, PlayStation, Switch Pro or similar) or plug one in, then <b>press any button on it</b>.</p>
+      <p>Zero Strike can't be played with touch controls. Pair a Bluetooth controller (Xbox, PlayStation, Switch Pro or similar) or plug one in, then <b>press any button on it</b>.</p>
       <p class="pad-gate-status" aria-live="polite">Waiting for a controller…</p>
       <button class="btn primary big hidden" data-gate-go>Tap to continue</button>
       <p class="pad-gate-help">${padHelp()}</p>
@@ -169,21 +170,21 @@ class App {
 
   loadChar() {
     try {
-      const raw = JSON.parse(localStorage.getItem('jps_char') || 'null');
+      const raw = JSON.parse(localStorage.getItem('zs_char') || 'null');
       if (raw) return { ...sanitizeChar(raw), preset: raw.preset || 'custom' };
     } catch { /* ignore */ }
     return { ...OPERATORS[0].char, preset: OPERATORS[0].id };
   }
 
   loadLocalInventory() {
-    try { return normalizeInventory(JSON.parse(localStorage.getItem('jps_inventory') || 'null')); }
+    try { return normalizeInventory(JSON.parse(localStorage.getItem('zs_inventory') || 'null')); }
     catch { return normalizeInventory(null); }
   }
 
   // Signed-in collections live on the profile; browser storage only holds what a guest earned.
   async saveInventory() {
     if (this.user) return this.api.saveInventory(this.user.id, this.inventory);
-    try { localStorage.setItem('jps_inventory', JSON.stringify(this.inventory)); } catch { /* ignore */ }
+    try { localStorage.setItem('zs_inventory', JSON.stringify(this.inventory)); } catch { /* ignore */ }
   }
 
   // Post-match reward: wins always drop an item, other results drop half the time (less offline).
@@ -221,14 +222,14 @@ class App {
     const before = count();
     for (const [kind, k] of Object.entries(KINDS)) for (const id of local[k.key]) addToInventory(this.inventory, { kind, id });
     if (count() > before) this.saveInventory().catch(() => null);
-    try { localStorage.removeItem('jps_inventory'); } catch { /* ignore */ }
+    try { localStorage.removeItem('zs_inventory'); } catch { /* ignore */ }
     if (profile.character) this.char = { ...sanitizeChar(profile.character), preset: profile.character.preset || 'custom' };
     else this.api.saveCharacter(this.user.id, this.char).catch(() => null);
-    localStorage.setItem('jps_char', JSON.stringify(this.char));
+    localStorage.setItem('zs_char', JSON.stringify(this.char));
     this.challenges = normalizeProgress(profile.challenges);
     // Achievements earned as a guest on this device carry over to the account.
     this.achievements = mergeAchievements(profile.achievements, this.loadLocalAchievements());
-    try { localStorage.removeItem('jps_achievements'); } catch { /* ignore */ }
+    try { localStorage.removeItem('zs_achievements'); } catch { /* ignore */ }
     this.checkAchievements();
     // Link this browser to the account (device bans), then check for a ban before appearing online.
     await deviceId().then((id) => this.api.registerDevice(id)).catch((e) => console.warn('Device check failed', e));
@@ -258,11 +259,11 @@ class App {
     const p = this.profile;
     const fresh = !!p && !p.matches && Date.now() - Date.parse(p.created_at) < 864e5;
     let seen = [];
-    try { seen = JSON.parse(localStorage.getItem('jps_detected_for') || '[]'); } catch { /* ignore */ }
+    try { seen = JSON.parse(localStorage.getItem('zs_detected_for') || '[]'); } catch { /* ignore */ }
     const newAccount = fresh && !seen.includes(p.id);
     if (!this.firstRun && !newAccount) return;
     this.firstRun = false;
-    if (newAccount) { try { localStorage.setItem('jps_detected_for', JSON.stringify([...seen, p.id].slice(-20))); } catch { /* ignore */ } }
+    if (newAccount) { try { localStorage.setItem('zs_detected_for', JSON.stringify([...seen, p.id].slice(-20))); } catch { /* ignore */ } }
     // Give the menu backdrop a moment to start drawing so the benchmark measures a real scene.
     setTimeout(() => {
       if (this.game) return;
@@ -333,7 +334,7 @@ class App {
     this.muted = st.muted_until ? { until: st.muted_until, reason: st.mute_reason } : null;
     this.queueCooldown = st.queue_cooldown_until || null; // after team-kill kicks (report_ff_kick)
     const banned = st.banned_until ? { until: st.banned_until, reason: st.ban_reason, appealable: st.ban_appealable !== false, appeal: st.appeal || null } : null;
-    const kickKey = 'jps_kick_' + this.user.id, lastKick = Number(localStorage.getItem(kickKey) || 0), kickAt = st.kick_at ? Date.parse(st.kick_at) : 0;
+    const kickKey = 'zs_kick_' + this.user.id, lastKick = Number(localStorage.getItem(kickKey) || 0), kickAt = st.kick_at ? Date.parse(st.kick_at) : 0;
     if (kickAt > lastKick) {
       try { localStorage.setItem(kickKey, String(kickAt)); } catch { /* ignore */ }
       // Only kicks issued after this session started count; older ones were already handled.
@@ -458,7 +459,7 @@ class App {
 
   // ───────────── challenges ─────────────
   loadLocalChallenges() {
-    try { return normalizeProgress(JSON.parse(localStorage.getItem('jps_challenges') || 'null')); }
+    try { return normalizeProgress(JSON.parse(localStorage.getItem('zs_challenges') || 'null')); }
     catch { return normalizeProgress(null); }
   }
 
@@ -480,7 +481,7 @@ class App {
       this.api.saveChallenges(this.user.id, this.challenges).catch(() => null);
     } else {
       for (const c of done) this.ui.toast(`Challenge complete: ${c.text}. Sign in to earn the XP.`, 'good', null, 6000);
-      try { localStorage.setItem('jps_challenges', JSON.stringify(this.challenges)); } catch { /* ignore */ }
+      try { localStorage.setItem('zs_challenges', JSON.stringify(this.challenges)); } catch { /* ignore */ }
     }
     return done;
   }
@@ -499,12 +500,12 @@ class App {
 
   // ───────────── achievements ─────────────
   loadLocalAchievements() {
-    try { return normalizeAchievements(JSON.parse(localStorage.getItem('jps_achievements') || 'null')); }
+    try { return normalizeAchievements(JSON.parse(localStorage.getItem('zs_achievements') || 'null')); }
     catch { return normalizeAchievements(null); }
   }
 
   async saveAchievements() {
-    const local = () => { try { localStorage.setItem('jps_achievements', JSON.stringify(this.achievements)); } catch { /* ignore */ } };
+    const local = () => { try { localStorage.setItem('zs_achievements', JSON.stringify(this.achievements)); } catch { /* ignore */ } };
     // Until the database has the achievements column, signed-in progress is kept on this device too.
     if (this.user) return this.api.saveAchievements(this.user.id, this.achievements).catch((e) => { if (e.missing) local(); else console.warn('Achievements not saved', e); });
     local();
@@ -548,7 +549,7 @@ class App {
 
   async saveChar(c) {
     this.char = c;
-    try { localStorage.setItem('jps_char', JSON.stringify(c)); } catch { /* ignore */ }
+    try { localStorage.setItem('zs_char', JSON.stringify(c)); } catch { /* ignore */ }
     if (this.user) {
       try { await this.api.saveCharacter(this.user.id, c); } catch (e) { this.ui.toast('Saved locally (cloud save failed: ' + e.message + ')', 'bad'); }
     }
@@ -557,7 +558,7 @@ class App {
   async joinPresence() {
     if (!this.api || !this.user || this.presence) return;
     const me = this.me();
-    this.presence = new Room(this.api.sb, 'jps-online', me, { name: me.name, elo: me.elo, status: 'menu' });
+    this.presence = new Room(this.api.sb, 'zs-online', me, { name: me.name, elo: me.elo, status: 'menu' });
     try { await this.presence.connect(); } catch (e) { console.warn('Presence unavailable', e); this.presence = null; }
     if (this.presence) {
       this.party = new PartyManager(this);
@@ -654,7 +655,7 @@ class App {
     const title = spectator ? 'Joining as spectator' : rejoin ? 'Reconnecting' : 'Match found';
     this.ui.root.innerHTML = `<div class="screen"><div class="menu-bg"></div><div class="content" style="display:grid;place-items:center"><div style="text-align:center"><div class="queue-pulse"></div><h2>${title}</h2><p class="muted">Connecting to ${payload.players.filter((p) => !p.isBot).length} player(s)…</p></div></div></div>`;
     try {
-      const net = new Room(this.api.sb, 'jps-match-' + payload.matchId, me, { name: me.name, spectator });
+      const net = new Room(this.api.sb, 'zs-match-' + payload.matchId, me, { name: me.name, spectator });
       await net.connect();
       this.runGame(payload, net, { rejoin, spectator });
     } catch (e) {
@@ -665,17 +666,17 @@ class App {
 
   // ───────────── reconnecting to an online match ─────────────
   saveActiveMatch(payload) {
-    try { localStorage.setItem('jps_active_match', JSON.stringify({ payload, at: Date.now(), user: this.me().id })); } catch { /* ignore */ }
+    try { localStorage.setItem('zs_active_match', JSON.stringify({ payload, at: Date.now(), user: this.me().id })); } catch { /* ignore */ }
   }
 
   clearActiveMatch() {
-    try { localStorage.removeItem('jps_active_match'); } catch { /* ignore */ }
+    try { localStorage.removeItem('zs_active_match'); } catch { /* ignore */ }
   }
 
   // The last online match this account was in, if it might still be running.
   activeMatch() {
     try {
-      const r = JSON.parse(localStorage.getItem('jps_active_match') || 'null');
+      const r = JSON.parse(localStorage.getItem('zs_active_match') || 'null');
       if (!r || r.user !== this.me().id || Date.now() - r.at > 30 * 60 * 1000) return null;
       if (this.game && this.game.matchId === r.payload.matchId) return null;
       return r;
@@ -705,7 +706,7 @@ class App {
   // ───────────── personal stats (this browser) ─────────────
   // Totals per account (or guest) so the stats page has weapon, accuracy and head-to-head data
   // even before the database stores per-match details.
-  localStatsKey() { return 'jps_stats_' + (this.user?.id || 'guest'); }
+  localStatsKey() { return 'zs_stats_' + (this.user?.id || 'guest'); }
 
   localStats() {
     try { return JSON.parse(localStorage.getItem(this.localStatsKey()) || 'null') || { matches: [], weapons: {}, shots: 0, hits: 0, h2h: {}, deaths: {} }; }
@@ -788,7 +789,7 @@ class App {
 const app = new App();
 // The whole game reachable from the console is what most cheat scripts latch onto, so it's only
 // exposed when running locally (for the dev tools in tools/).
-if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) window.jps = app;
+if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) window.zs = app;
 app.init().catch((e) => {
   console.error(e);
   bootMsg.textContent = 'Failed to start: ' + e.message;

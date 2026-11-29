@@ -28,7 +28,7 @@ export const CHAR_OPTIONS = {
 };
 
 export const DEFAULT_CHAR = {
-  name: 'John-Paul', skin: '#d19a6b', hair: 'short', hairColor: '#3b2416', headgear: 'none', face: 'stubble',
+  name: 'Recruit', skin: '#d19a6b', hair: 'short', hairColor: '#3b2416', headgear: 'none', face: 'stubble',
   build: 'normal', height: 1.0, top: '#3a4658', pants: '#2b2f33', vest: 'plate', vestColor: '#59614d',
   gloves: '#1d1d1f', boots: '#2a221b', accent: '#f2a33a',
   perk: 'speedloader', outfit: 'standard', skins: {}, mods: {},
@@ -36,21 +36,21 @@ export const DEFAULT_CHAR = {
 };
 
 export const OPERATORS = [
-  { id: 'vance', name: 'J.P. Vance', role: 'Rifleman', bio: 'Former border-patrol marksman. Methodical, never rushes a corner.',
+  { id: 'vance', name: 'Vance', role: 'Rifleman', bio: 'Former border-patrol marksman. Methodical, never rushes a corner.',
     char: { ...DEFAULT_CHAR, perk: 'steady', name: 'Vance', skin: '#d19a6b', hair: 'short', headgear: 'helmet', face: 'none', top: '#59614d', pants: '#4a4f4a', vest: 'plate', vestColor: '#40513b' } },
-  { id: 'okafor', name: 'J.P. Okafor', role: 'Entry', bio: 'First through the door. Breaching specialist with a short temper.',
+  { id: 'okafor', name: 'Okafor', role: 'Entry', bio: 'First through the door. Breaching specialist with a short temper.',
     char: { ...DEFAULT_CHAR, perk: 'fleet', name: 'Okafor', skin: '#5e3a22', hair: 'buzz', hairColor: '#121010', headgear: 'headset', face: 'beard', top: '#1d1d1f', pants: '#2b2f33', vest: 'rig', vestColor: '#2b2f33', build: 'heavy' } },
-  { id: 'reyes', name: 'J.P. Reyes', role: 'Recon', bio: 'Reads a map like a novel. Talks little, sees everything.',
+  { id: 'reyes', name: 'Reyes', role: 'Recon', bio: 'Reads a map like a novel. Talks little, sees everything.',
     char: { ...DEFAULT_CHAR, perk: 'sixth', name: 'Reyes', skin: '#b07447', hair: 'ponytail', hairColor: '#121010', headgear: 'cap', face: 'glasses', top: '#6f6448', pants: '#8a7a5a', vest: 'none', build: 'slim' } },
-  { id: 'lindqvist', name: 'J.P. Lindqvist', role: 'Marksman', bio: 'Arctic sniper school graduate. Patience measured in hours.',
+  { id: 'lindqvist', name: 'Lindqvist', role: 'Marksman', bio: 'Arctic sniper school graduate. Patience measured in hours.',
     char: { ...DEFAULT_CHAR, perk: 'breath', name: 'Lindqvist', skin: '#f3d2b5', hair: 'swept', hairColor: '#d8b46a', headgear: 'beanie', face: 'none', top: '#b9b4a6', pants: '#6b6f75', vest: 'rig', vestColor: '#6b6f75', build: 'slim', height: 1.04 } },
-  { id: 'kowalski', name: 'J.P. Kowalski', role: 'Anchor', bio: 'Holds a site alone. Built like the doors he refuses to leave.',
+  { id: 'kowalski', name: 'Kowalski', role: 'Anchor', bio: 'Holds a site alone. Built like the doors he refuses to leave.',
     char: { ...DEFAULT_CHAR, perk: 'fortified', name: 'Kowalski', skin: '#e8b98e', hair: 'none', headgear: 'helmet', face: 'balaclava', top: '#273548', pants: '#273548', vest: 'plate', vestColor: '#1d1d1f', build: 'heavy', height: 1.05 } },
-  { id: 'tanaka', name: 'J.P. Tanaka', role: 'Support', bio: 'Utility expert. Every smoke lands exactly where it should.',
+  { id: 'tanaka', name: 'Tanaka', role: 'Support', bio: 'Utility expert. Every smoke lands exactly where it should.',
     char: { ...DEFAULT_CHAR, perk: 'utility', name: 'Tanaka', skin: '#e8b98e', hair: 'mohawk', hairColor: '#121010', headgear: 'none', face: 'mask', top: '#5b3030', pants: '#1d1d1f', vest: 'rig', vestColor: '#2b2f33', height: 0.97 } },
-  { id: 'haddad', name: 'J.P. Haddad', role: 'Demolitions', bio: 'Can plant a charge in his sleep. Has, allegedly.',
+  { id: 'haddad', name: 'Haddad', role: 'Demolitions', bio: 'Can plant a charge in his sleep. Has, allegedly.',
     char: { ...DEFAULT_CHAR, perk: 'quickhands', name: 'Haddad', skin: '#b07447', hair: 'short', hairColor: '#121010', headgear: 'boonie', face: 'beard', top: '#8a7a5a', pants: '#6f6448', vest: 'plate', vestColor: '#6f6448' } },
-  { id: 'mercer', name: 'J.P. Mercer', role: 'Specialist', bio: 'Chemical-warfare veteran. Nobody has seen his face.',
+  { id: 'mercer', name: 'Mercer', role: 'Specialist', bio: 'Chemical-warfare veteran. Nobody has seen his face.',
     char: { ...DEFAULT_CHAR, perk: 'blastsuit', name: 'Mercer', skin: '#d19a6b', hair: 'none', headgear: 'helmet', face: 'gasmask', top: '#2b2f33', pants: '#2b2f33', vest: 'plate', vestColor: '#4a4f4a', build: 'normal' } },
 ];
 

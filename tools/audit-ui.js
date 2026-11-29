@@ -1,6 +1,6 @@
 // Dev tool: checks that every button and input on every menu screen can be scrolled into view and
 // clicked (nothing pushed off-screen, nothing hidden under a sticky footer or overlay).
-// Usage (browser console on the game page, served from localhost, where main.js exposes window.jps): const m = await import('/tools/audit-ui.js'); await m.auditMenus();
+// Usage (browser console on the game page, served from localhost, where main.js exposes window.zs): const m = await import('/tools/audit-ui.js'); await m.auditMenus();
 // Run it at several window sizes. It returns a list of problems; an empty list means everything is reachable.
 
 export function audit(label, root = document) {
@@ -35,7 +35,7 @@ export function audit(label, root = document) {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export async function auditMenus() {
-  const app = window.jps, ui = app.ui, out = [];
+  const app = window.zs, ui = app.ui, out = [];
   for (const m of ['login', 'signup', 'reset']) { ui.showAuth(m); await sleep(300); out.push(...audit('auth-' + m)); }
   app.loginGuest(); await sleep(400);
   for (const src of ['online', 'offline', 'zombies']) { ui.source = src; ui.showMenu('play'); await sleep(300); out.push(...audit('play-' + src)); }
@@ -55,7 +55,7 @@ export async function auditMenus() {
 
 // In-game overlays: buy menu, scoreboard, pause, settings and the results screen.
 export async function auditGame() {
-  const app = window.jps, out = [];
+  const app = window.zs, out = [];
   app.startOffline({ mode: 'bomb', map: 'dustline', botLevel: 'easy' });
   await sleep(3500);
   const g = app.game, hud = g.hud;

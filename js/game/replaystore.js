@@ -1,7 +1,9 @@
+import { storageMoved } from '../net/migrate.js';
 // Saved match replays in IndexedDB (this browser only). Keeps the most recent few.
-const DB = 'jps-replays', STORE = 'replays', KEEP = 8;
+const DB = 'zs-replays', STORE = 'replays', KEEP = 8;
 
-function open() {
+async function open() {
+  await storageMoved;
   return new Promise((resolve, reject) => {
     const req = indexedDB.open(DB, 1);
     req.onupgradeneeded = () => req.result.createObjectStore(STORE, { keyPath: 'id' });

@@ -1,4 +1,4 @@
--- Battle World — Supabase schema
+-- Zero Strike — Supabase schema
 -- Paste this whole file into Supabase Dashboard → SQL Editor → New query → Run.
 -- Safe to re-run. It runs as one transaction: players never see a half-applied update (for example
 -- the moment between a function's permissions being reset and granted again), and if anything fails
@@ -1830,7 +1830,7 @@ begin
   on conflict (user_id) do update set scopes = clean, note = left(nullif(btrim(p_note), ''), 200), updated_at = now();
   if not was then
     insert into warnings (user_id, message, kind) values (p_user,
-      'You''re now a Battle World moderator. Open the Admin tab in the menu to get started, and use Mod contact there to message the admin.', 'notice');
+      'You''re now a Zero Strike moderator. Open the Admin tab in the menu to get started, and use Mod contact there to message the admin.', 'notice');
     perform award_moderator_card(p_user);
   end if;
   perform admin_log(case when was then 'update_moderator' else 'add_moderator' end, p_user::text, json_build_object('scopes', clean, 'note', p_note)::jsonb);

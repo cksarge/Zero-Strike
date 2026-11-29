@@ -60,7 +60,7 @@ export class Matchmaker {
     const me = this.app.me();
     // A party queues as one entry carrying every member (the leader's).
     const group = this.app.party?.group() || [{ id: me.id, name: me.name, elo: me.elo, char: me.char }];
-    this.room = new Room(this.app.api.sb, 'jps-q-' + this.mode, me, { name: me.name, elo: me.elo, char: me.char, group });
+    this.room = new Room(this.app.api.sb, 'zs-q-' + this.mode, me, { name: me.name, elo: me.elo, char: me.char, group });
     this.room.onSync(() => this.evaluate());
     this.room.on('match', (payload, from) => this.offered(payload, from));
     this.room.on('ack', (d, from) => this.acked(d, from));
@@ -225,7 +225,7 @@ export class Lobby {
 
   async connect() {
     const me = this.app.me();
-    this.room = new Room(this.app.api.sb, 'jps-lobby-' + this.code, me, { name: me.name, elo: me.elo, char: me.char, team: -1, host: this.isHost });
+    this.room = new Room(this.app.api.sb, 'zs-lobby-' + this.code, me, { name: me.name, elo: me.elo, char: me.char, team: -1, host: this.isHost });
     this.room.onSync(() => { this.onChange?.(); if (this.isHost) this.pushCfg(); });
     this.room.onLeave((id) => { if (!this.isHost && id === this.cfg.hostId) { this.onClosed?.('The host closed the lobby.'); } });
     this.room.on('cfg', (cfg) => { if (!this.isHost) { this.cfg = cfg; this.onChange?.(); } });
@@ -238,7 +238,7 @@ export class Lobby {
     await this.room.connect();
     if (this.isHost) {
       this.cfg.name = me.name + "'s lobby";
-      this.board = new Room(this.app.api.sb, 'jps-lobbies', me, this.boardEntry());
+      this.board = new Room(this.app.api.sb, 'zs-lobbies', me, this.boardEntry());
       await this.board.connect().catch(() => null);
       this.pushCfg();
     } else {
@@ -294,7 +294,7 @@ export class Lobby {
 // Read-only view of open lobbies.
 export async function listLobbies(app) {
   const me = app.me();
-  const room = new Room(app.api.sb, 'jps-lobbies', { id: 'viewer-' + me.id }, {});
+  const room = new Room(app.api.sb, 'zs-lobbies', { id: 'viewer-' + me.id }, {});
   await room.connect();
   await new Promise((r) => setTimeout(r, 700));
   const list = room.members().filter((m) => m.code);

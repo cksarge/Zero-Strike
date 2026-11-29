@@ -86,10 +86,10 @@ export function cardImage(id, w = 480, h = 120) {
         g.globalAlpha = layer ? 1 : 0.4;
         g.fillStyle = layer ? shade(bg, 0.5) : fg;
         for (let x = 0; x < w;) {
-          const bw = 18 + rnd() * 30, bh = h * (0.25 + rnd() * 0.6) * (layer ? 0.8 : 1);
-          g.fillRect(x, h - bh, bw - 2, bh);
-          if (layer) { g.fillStyle = fg; for (let wy = h - bh + 6; wy < h - 4; wy += 9) for (let wx = x + 3; wx < x + bw - 6; wx += 7) if (rnd() < 0.3) g.fillRect(wx, wy, 3, 4); g.fillStyle = shade(bg, 0.5); }
-          x += bw;
+          const bldW = 18 + rnd() * 30, bh = h * (0.25 + rnd() * 0.6) * (layer ? 0.8 : 1);
+          g.fillRect(x, h - bh, bldW - 2, bh);
+          if (layer) { g.fillStyle = fg; for (let wy = h - bh + 6; wy < h - 4; wy += 9) for (let wx = x + 3; wx < x + bldW - 6; wx += 7) if (rnd() < 0.3) g.fillRect(wx, wy, 3, 4); g.fillStyle = shade(bg, 0.5); }
+          x += bldW;
         }
       }
       break;

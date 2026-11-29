@@ -1,6 +1,6 @@
 ---
 name: database-read-only
-description: Supabase Postgres for John-Paul Simulator is read-only unless the user approves a specific write first
+description: Supabase Postgres for Zero Strike is read-only unless the user approves a specific write first
 metadata:
   node_type: memory
   type: feedback
@@ -8,7 +8,7 @@ metadata:
   modified: 2026-11-13T04:00:51.529Z
 ---
 
-If using WebStorm, treat the John-Paul Simulator Supabase database (WebStorm connection "John-Paul Simulator (Supabase)") as read-only. Any write, DDL, schema script or data change requires asking first and getting the user's explicit approval for that specific action before running it. Read-only queries (SELECT, introspection) are fine.
+If using WebStorm, treat the Zero Strike Supabase database (WebStorm connection "Zero Strike (Supabase)") as read-only. Any write, DDL, schema script or data change requires asking first and getting the user's explicit approval for that specific action before running it. Read-only queries (SELECT, introspection) are fine.
 
 **Why:** the user stated it outright ("treat the database as read-only no matter what… only exception being if you ask for permission and i approve it before running anything").
 

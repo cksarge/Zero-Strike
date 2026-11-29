@@ -176,9 +176,9 @@ export class UI {
     const tabs = mode === 'login' || mode === 'signup'
       ? `<div class="m-switch"><button data-m="login" class="${mode === 'login' ? 'on' : ''}">Sign in</button><button data-m="signup" class="${mode === 'signup' ? 'on' : ''}">Create account</button></div>` : '';
     this.root.innerHTML = `<div class="m-shell auth" data-tab="auth">
-      <header class="m-top"><div class="m-brand"><span class="m-mark">BW</span><span class="m-title">Battle World</span></div></header>
+      <header class="m-top"><div class="m-brand"><span class="m-mark">ZS</span><span class="m-title">Zero Strike</span></div></header>
       <div class="auth-hero">
-        <h1 class="m-hero">Battle<br><span>World</span></h1>
+        <h1 class="m-hero">Zero<br><span>Strike</span></h1>
         <p>Five-a-side bomb defusal, ranked duels, wingman and free-for-all. Build your operator, bring your friends, climb the ladder.</p>
         <div class="ranks">${RANKS.map((r) => `<span class="rank-badge" style="--rc:${r.color}" title="${r.name}, ${r.min}+ rating"><i></i></span>`).join('')}</div>
       </div>
@@ -275,7 +275,7 @@ export class UI {
       verify: async () => {
         await api.verifyEmailCode(this.lastEmail, getCode());
         await this.app.onSignedIn();
-        this.toast('Email confirmed — welcome to Battle World!', 'good');
+        this.toast('Email confirmed — welcome to Zero Strike!', 'good');
       },
       forgot: async () => {
         const em = $('#a-email').value.trim();
@@ -329,7 +329,7 @@ export class UI {
     const app = this.app, me = app.me();
     this.root.innerHTML = `<div class="m-shell ${WIDE.has(tab) ? 'wide' : ''}" data-tab="${tab}">
       <header class="m-top">
-        <div class="m-brand"><span class="m-mark">BW</span><span class="m-title">Battle World</span></div>
+        <div class="m-brand"><span class="m-mark">ZS</span><span class="m-title">Zero Strike</span></div>
         <div class="m-party" id="party"></div>
         <button class="m-me" id="me-chip" style="background-image:linear-gradient(90deg, rgba(14,18,13,.92), rgba(14,18,13,.5)), url(${cardImage(me.char?.card || 'standard', 360, 90)})">
           <span class="m-me-name">${esc(me.name)}</span>
@@ -367,14 +367,14 @@ export class UI {
     const app = this.app, p = app.profile, who = p?.id || 'guest';
     if (this.tutorialOffered === who || app.game || (app.user && !p) || app.activeMatch?.()) return;
     let seenHere = false, seenFor = [];
-    try { seenHere = !!localStorage.getItem('jps_tutorial_seen'); seenFor = JSON.parse(localStorage.getItem('jps_tutorial_seen_for') || '[]'); } catch { return; }
+    try { seenHere = !!localStorage.getItem('zs_tutorial_seen'); seenFor = JSON.parse(localStorage.getItem('zs_tutorial_seen_for') || '[]'); } catch { return; }
     const newAccount = !!p && !p.matches && Date.now() - Date.parse(p.created_at) < 864e5 && !seenFor.includes(p.id);
     if (!newAccount && (seenHere || (p?.matches || 0) > 0 || app.localStats().matches.length)) return;
     this.tutorialOffered = who;
     const seen = () => {
       try {
-        localStorage.setItem('jps_tutorial_seen', '1');
-        if (p) localStorage.setItem('jps_tutorial_seen_for', JSON.stringify([...seenFor, p.id].slice(-20)));
+        localStorage.setItem('zs_tutorial_seen', '1');
+        if (p) localStorage.setItem('zs_tutorial_seen_for', JSON.stringify([...seenFor, p.id].slice(-20)));
       } catch { /* ignore */ }
     };
     const m = this.modal(`<h2 class="m-h2">New here?</h2>
@@ -605,7 +605,7 @@ export class UI {
     if (!this.editChar) this.editChar = { ...app.char };
     const c = this.editChar, equipped = app.char.preset;
     el.innerHTML = `<div class="op-list">${OPERATORS.map((o) => `<button class="op-row ${c.preset === o.id ? 'sel' : ''}" data-op="${o.id}">
-        <span class="op-name">${esc(o.name.replace('J.P. ', ''))}${equipped === o.id ? '<i>Equipped</i>' : ''}</span><span class="op-role">${esc(o.role)} · ${esc(PERKS[o.char.perk].name)}</span></button>`).join('')}
+        <span class="op-name">${esc(o.name)}${equipped === o.id ? '<i>Equipped</i>' : ''}</span><span class="op-role">${esc(o.role)} · ${esc(PERKS[o.char.perk].name)}</span></button>`).join('')}
         <button class="op-row ${c.preset === 'custom' ? 'sel' : ''}" data-op="custom"><span class="op-name">Custom${equipped === 'custom' ? '<i>Equipped</i>' : ''}</span><span class="op-role">Build your own, any perk</span></button></div>
       <div class="op-bio" id="op-bio"></div>
       <div class="controls" id="cc"></div>`;

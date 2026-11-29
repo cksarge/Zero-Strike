@@ -5,7 +5,7 @@ import { MAX_UPLOADS, FEATURED_SLOTS, featuredList, saveDownloaded, removeDownlo
 import { MapEditor, newDraft, draftDef, previewCanvas } from './editor.js';
 import { esc } from './social.js';
 
-const DRAFTS = 'jps_map_drafts';
+const DRAFTS = 'zs_map_drafts';
 const readDrafts = () => { try { return JSON.parse(localStorage.getItem(DRAFTS) || '{}') || {}; } catch { return {}; } };
 const writeDrafts = (d) => { try { localStorage.setItem(DRAFTS, JSON.stringify(d)); } catch { /* storage full */ } };
 const ago = (t) => { const s = (Date.now() - new Date(t)) / 1000; return s < 3600 ? Math.max(1, Math.floor(s / 60)) + 'm ago' : s < 86400 ? Math.floor(s / 3600) + 'h ago' : Math.floor(s / 86400) + 'd ago'; };

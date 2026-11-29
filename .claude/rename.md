@@ -1,2 +1,2 @@
 This is a user-created document
-On November 19, 2026, this game was renamed from John-Paul Simulator to Battle World. In any document that says John-Paul Simulator, assume it should say Battle World. The game will be renamed to a new, final name soon.
+On November 29, 2026, this game got its final name: Zero Strike. Use Zero Strike everywhere (title, docs, code, storage keys, the domain zerostrike.carterscoding.com and the GitHub repo cksarge/Zero-Strike). Older names should not appear anywhere.

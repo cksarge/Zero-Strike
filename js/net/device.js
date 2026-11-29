@@ -1,12 +1,13 @@
+import { storageMoved } from './migrate.js';
 // A random id for this browser, linked to accounts when they sign in so device bans can catch new
 // accounts made to dodge a ban. It's not a fingerprint: just a random value kept in localStorage with
 // a copy in IndexedDB, so clearing one of them restores it from the other.
-const KEY = 'jps_device';
+const KEY = 'zs_device';
 
 function idbStore(mode, fn) {
   return new Promise((resolve) => {
     try {
-      const open = indexedDB.open('jps', 1);
+      const open = indexedDB.open('zs', 1);
       open.onupgradeneeded = () => open.result.createObjectStore('kv');
       open.onerror = () => resolve(null);
       open.onsuccess = () => {
@@ -23,6 +24,7 @@ function idbStore(mode, fn) {
 let cached = null;
 export async function deviceId() {
   if (cached) return cached;
+  await storageMoved;
   let id = null;
   try { id = localStorage.getItem(KEY); } catch { /* ignore */ }
   if (!id) id = await idbStore('readonly', (s) => s.get(KEY));
