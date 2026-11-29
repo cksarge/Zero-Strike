@@ -1,6 +1,10 @@
 # Changelog
 
-#### 4.17.8 · 2026-11-29
+#### 4.17.9 · 2026-11-29
+
+- Online matches use much less of the game's server allowance: your game sends 10–12 position updates a second instead of up to 20, skips them while you stand still, and sends none when nobody else is in the match to see them. Other players still move just as smoothly
+
+#### 4.17.8 · 2026-11-29 · [cb7e154](https://github.com/cksarge/Zero-Strike/commit/cb7e154)
 
 - The game is now called **Zero Strike**: title, menus, loading screen, ZS logo, Terms and Privacy pages and account emails
 - New address: zerostrike.carterscoding.com

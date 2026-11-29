@@ -165,6 +165,10 @@ export class Player {
   pushState(s, now) {
     // Packets sent before a respawn can arrive after it; don't drag the player back to where they died.
     if (now - (this.snapAt || 0) < 700 && Math.hypot(s.p[0] - this.pos.x, s.p[2] - this.pos.z) > 5) return;
+    // A player who stood still sends nothing (or a keepalive once a second). When they move again,
+    // restate where they stood just before, so the move plays out smoothly instead of jumping.
+    const last = this.buffer[this.buffer.length - 1];
+    if (last && now - last.t > 200) this.buffer.push({ ...last, t: now - 90 });
     this.buffer.push({ t: now, x: s.p[0], y: s.p[1], z: s.p[2], yaw: s.y, pitch: s.pi, crouch: s.c, w: s.w, g: s.g });
     if (this.buffer.length > 30) this.buffer.shift();
   }

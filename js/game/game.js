@@ -335,9 +335,10 @@ export class Game {
     return this.sendInterval() * 1000 * 1.6 + 30;
   }
 
+  // Position updates per second. Remote players are smoothed between updates (interpDelay), so 10-12
+  // looks the same as more; every update costs a realtime message per player receiving it.
   sendInterval() {
-    const humans = this.expectedHumans.length;
-    return humans <= 2 ? 1 / 20 : humans <= 4 ? 1 / 15 : 1 / 10;
+    return this.expectedHumans.length <= 4 ? 1 / 12 : 1 / 10;
   }
 
   // ───────────────────────── local player ─────────────────────────
