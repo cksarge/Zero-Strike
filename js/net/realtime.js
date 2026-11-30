@@ -37,8 +37,10 @@ export class Room {
       const ch = this.sb.channel(this.name, { config: { broadcast: { self: false, ack: false }, presence: { key: this.me.id } } });
       this.channel = ch;
       ch.on('broadcast', { event: 'm' }, ({ payload }) => {
-        const hs = this.handlers.get(payload.e);
-        if (hs) for (const h of hs) { try { h(payload.d, payload.f); } catch (e) { console.error(e); } }
+        this.onHeard?.(payload.f);
+        // x: players who already got this message over a direct connection (net/p2p.js).
+        if (payload.x?.includes(this.me.id)) return;
+        this.emit(payload.e, payload.d, payload.f);
       });
       ch.on('presence', { event: 'sync' }, () => { for (const h of this.syncHandlers) h(this.members()); });
       ch.on('presence', { event: 'leave' }, ({ key }) => { for (const h of this.leaveHandlers) h(key); });
@@ -70,8 +72,14 @@ export class Room {
     return Object.values(st).map((arr) => arr[arr.length - 1]).filter(Boolean);
   }
 
-  send(e, d) {
-    this.channel?.send({ type: 'broadcast', event: 'm', payload: { e, d, f: this.me.id } });
+  send(e, d, skip) {
+    this.channel?.send({ type: 'broadcast', event: 'm', payload: skip?.length ? { e, d, f: this.me.id, x: skip } : { e, d, f: this.me.id } });
+  }
+
+  // Runs the handlers for a message, however it arrived.
+  emit(e, d, from) {
+    const hs = this.handlers.get(e);
+    if (hs) for (const h of hs) { try { h(d, from); } catch (err) { console.error(err); } }
   }
 
   leave() {

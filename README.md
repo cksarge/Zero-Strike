@@ -85,6 +85,12 @@ Confirmation links bring players back to the game already signed in. Reset links
 
 The project URL and publishable key are in `js/config.js`.
 
+**7. Match connections (Cloudflare TURN):** online matches send their traffic over WebRTC connections between players (`js/net/p2p.js`), not through Supabase Realtime, which bills every message. Players on networks that block direct connections (most school Wi-Fi) go through Cloudflare's TURN relay. Without it they fall back to Supabase, which still works but uses the message quota.
+- Cloudflare dashboard → **Realtime** → **TURN Server** → **Create** (name it `zero-strike`). Copy the **Turn Token ID** and the **API Token** (the token is shown once).
+- Supabase → **Edge Functions** → **Secrets**: add `CLOUDFLARE_TURN_KEY_ID` (the Turn Token ID) and `CLOUDFLARE_TURN_API_TOKEN` (the API Token).
+- The `turn-credentials` Edge Function (`supabase/functions/turn-credentials/index.ts`) hands signed-in players 4-hour TURN logins. Deploy it with **Verify JWT off** (it checks the player's session itself).
+- In a match, the scoreboard (Tab) shows each connection as direct, relay or via server.
+
 ## Run locally
 
 ```sh

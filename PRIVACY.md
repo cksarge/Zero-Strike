@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Effective November 24, 2026**
+**Effective November 30, 2026**
 
 This Privacy Policy explains what information Zero Strike (the "Game"), made and run by Carter K ("we", "us"), collects, how it's used and what choices you have. It applies to the website at zerostrike.carterscoding.com and everything in the Game. By using the Game you agree to this policy and to the [Terms of Service](TERMS.md).
 
@@ -37,6 +37,7 @@ This Privacy Policy explains what information Zero Strike (the "Game"), made and
 
 - A random device ID created by the Game and kept in your browser. When you sign in, it's linked to your account so bans can't be dodged with new accounts. It isn't a fingerprint and doesn't contain anything about you or your device.
 - Like any website, the services that deliver the Game (see section 4) receive your IP address and basic browser information when your browser connects to them.
+- During online matches, your game connects to the other players' games so match data (positions, shots, chat) can go between you. Players connected directly can see each other's IP addresses, as in most online games. When a direct connection isn't possible, the data goes through Cloudflare's relay instead, which keeps your IP address from the other players.
 
 **Kept only in your browser**
 
@@ -52,12 +53,13 @@ Settings, keybinds, guest stats and progress, saved replays (apart from the revi
 ## 4. Who it's shared with
 
 - **Moderators**: the admin can let trusted players help moderate. Depending on what they're allowed to do, moderators can see reports, anti-cheat flags, review replays, match records, moderation history, accounts that have played on the same device, and who voted for what in polls, and they can message the admin about players. Only the admin sees email addresses.
-- **Other players** see your username, operator, cosmetics, level, rank, rating, stats, achievements, clan and the maps you upload. Friends can see when you're online and what you're playing. Chat goes to the players in your lobby or match.
+- **Other players** see your username, operator, cosmetics, level, rank, rating, stats, achievements, clan and the maps you upload. Friends can see when you're online and what you're playing. Chat goes to the players in your lobby or match. Players in an online match with you may also see your IP address (see section 2).
 - **Service providers** that run the Game for us:
   - Supabase (database, accounts, emails and realtime multiplayer, hosted in the United States).
   - GitHub Pages (hosts the website) and GitHub's public API (the latest-version link in the menu).
   - jsDelivr (delivers the 3D and database code libraries).
   - Cloudflare Turnstile, when turned on, to stop bots at sign-in and sign-up.
+  - Cloudflare's TURN relay, and Cloudflare's and Google's STUN servers, which help online players' games connect to each other. They see your IP address; match data relayed by Cloudflare is encrypted.
 
   These providers process information under their own privacy policies.
 - **The law**: we may share information if the law requires it, or to protect players, the Game or others from harm or fraud.

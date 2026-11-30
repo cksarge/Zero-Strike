@@ -4,6 +4,7 @@ import { UI } from './ui/ui.js';
 import { Game } from './game/game.js';
 import { OPERATORS, sanitizeChar } from './data/characters.js';
 import { Room, buildMatch } from './net/realtime.js';
+import { MeshRoom } from './net/p2p.js';
 import { MODES } from './data/modes.js';
 import { MAPS } from './data/maps.js';
 import { MenuScene } from './ui/menuscene.js';
@@ -655,7 +656,8 @@ class App {
     const title = spectator ? 'Joining as spectator' : rejoin ? 'Reconnecting' : 'Match found';
     this.ui.root.innerHTML = `<div class="screen"><div class="menu-bg"></div><div class="content" style="display:grid;place-items:center"><div style="text-align:center"><div class="queue-pulse"></div><h2>${title}</h2><p class="muted">Connecting to ${payload.players.filter((p) => !p.isBot).length} player(s)…</p></div></div></div>`;
     try {
-      const net = new Room(this.api.sb, 'zs-match-' + payload.matchId, me, { name: me.name, spectator });
+      // Match messages go over direct WebRTC connections where they can (net/p2p.js).
+      const net = new MeshRoom(this.api.sb, 'zs-match-' + payload.matchId, me, { name: me.name, spectator });
       await net.connect();
       this.runGame(payload, net, { rejoin, spectator });
     } catch (e) {

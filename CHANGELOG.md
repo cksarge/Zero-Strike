@@ -1,6 +1,12 @@
 # Changelog
 
-#### 4.17.9 · 2026-11-29
+### 4.18.0 · 2026-11-30
+
+- Online matches now connect players' games directly to each other (or through a relay when a network, like school Wi-Fi, blocks that), instead of sending everything through the game's server. Matches should feel a little more responsive, and the server is far less likely to run out of its monthly allowance
+- The scoreboard (Tab) shows how your game is connected to the others: direct, relay or via server
+- Privacy Policy updated: players in a match with you may see your IP address, and Cloudflare relays match data when a direct connection isn't possible
+
+#### 4.17.9 · 2026-11-29 · [3d7587b](https://github.com/cksarge/Zero-Strike/commit/3d7587b)
 
 - Online matches use much less of the game's server allowance: your game sends 10–12 position updates a second instead of up to 20, skips them while you stand still, and sends none when nobody else is in the match to see them. Other players still move just as smoothly
 

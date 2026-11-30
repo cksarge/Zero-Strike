@@ -334,7 +334,7 @@ export class Hud {
     else if (g.zombies) body = `<div class="sb-team"><div class="sb-head ct"><span>SURVIVORS</span><span>WAVE ${g.state.z?.wave || 0}</span></div>${this.scoreTable(all.filter((p) => !p.zombie), false)}</div>`;
     else body = [0, 1].map((t) => `<div class="sb-team"><div class="sb-head ${TEAM_CLASS[t]}"><span>${g.teamName(t)}</span><span>${g.state.scores[t]}</span></div>${this.scoreTable(all.filter((p) => p.team === t), !!econFor(g.mode))}</div>`).join('');
     this.el.ovl.innerHTML = `<div class="overlay" style="pointer-events:none;background:none"><div class="scoreboard">
-      <div class="row"><h2 style="margin:0">${esc(g.mode.name)}</h2><span class="muted">${esc(g.mapDef.name)}${RESPAWN_KINDS.has(g.mode.kind) || g.zombies ? '' : ' · Round ' + g.state.round}</span><span class="spacer"></span><span class="goal-tag">${esc(goalText(g.mode))}</span></div>${body}</div></div>`;
+      <div class="row"><h2 style="margin:0">${esc(g.mode.name)}</h2><span class="muted">${esc(g.mapDef.name)}${RESPAWN_KINDS.has(g.mode.kind) || g.zombies ? '' : ' · Round ' + g.state.round}</span><span class="spacer"></span><span class="goal-tag">${esc(goalText(g.mode))}</span></div>${body}${g.net?.summary?.() ? `<div class="muted" style="font-size:12px;margin-top:8px;text-align:right">${esc(g.net.summary())}</div>` : ''}</div></div>`;
   }
 
   // ───────────── chat ─────────────
