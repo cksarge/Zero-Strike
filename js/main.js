@@ -559,9 +559,19 @@ class App {
   async joinPresence() {
     if (!this.api || !this.user || this.presence) return;
     const me = this.me();
-    this.presence = new Room(this.api.sb, 'zs-online', me, { name: me.name, elo: me.elo, status: 'menu' });
-    try { await this.presence.connect(); } catch (e) { console.warn('Presence unavailable', e); this.presence = null; }
-    if (this.presence) {
+    const room = this.presence = new Room(this.api.sb, 'zs-online', me, { name: me.name, elo: me.elo, status: 'menu' });
+    try { await room.connect(); } catch (e) {
+      console.warn('Presence unavailable', e);
+      room.leave();
+      if (this.presence !== room) return; // signed out meanwhile
+      this.presence = null;
+      // Friends online, invites and parties all need this room, so keep trying (a slow first
+      // connection would otherwise leave them off until the page is reloaded).
+      clearTimeout(this.presenceRetry);
+      this.presenceRetry = setTimeout(() => { if (this.user && !this.banned) this.joinPresence(); }, 5000);
+      return;
+    }
+    if (this.presence === room) {
       this.party = new PartyManager(this);
       this.party.attach(this.presence);
       this.presence.on('friend', (d) => { if (d.to === this.user?.id) this.loadFriends(); });

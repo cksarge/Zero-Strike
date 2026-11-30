@@ -1,5 +1,11 @@
 # Changelog
 
+#### 4.19.1 · 2026-11-30
+
+- **Parties work again.** The **Join** button on a party invite (and **Accept** on friend-request pop-ups) couldn't be clicked: the click went through to the menu underneath, so invites could never be accepted. Accepting now puts you straight into the party, and both of you see each other in the party bar and standing together in the menu
+- The Friends list no longer redraws every few seconds while it's open, which could swallow a click on **Invite** or the tabs, and an invite you just sent stays marked **Invited**
+- If the game can't reach the online service the moment you sign in (slow connection), it keeps retrying in the background, instead of leaving friends, invites and parties off until you reload
+
 ### 4.19.0 · 2026-11-30
 
 - Settings → Online connection → **Test connection** checks how your online matches will connect on the network you're on: direct to other players, through the relay (for networks like school Wi-Fi that block direct connections), or via the game's server. It also shows the relay's round-trip time

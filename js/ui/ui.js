@@ -497,6 +497,7 @@ export class UI {
       <div class="m-switch" id="fr-tabs"></div><div class="friends" id="fr"></div>`, 'drawer');
     m.querySelector('[data-x]').onclick = () => m.remove();
     const app = this.app;
+    let lastTabs = '', lastHtml = '';
     const draw = () => {
       if (!m.isConnected) { clearInterval(timer); this.drawFriends = null; return; }
       const meId = app.me().id, party = app.party, online = new Map(app.onlinePlayers().map((p) => [p.id, p]));
@@ -504,9 +505,15 @@ export class UI {
       const friends = (app.friends || []).filter((f) => f.status === 'accepted');
       const requests = (app.friends || []).filter((f) => f.status === 'pending');
       const incoming = requests.filter((f) => f.incoming).length;
-      m.querySelector('#fr-tabs').innerHTML = [['friends', `Friends (${friends.length})`], ['online', 'Online now'], ['requests', `Requests${incoming ? ` (${incoming})` : ''}`]]
+      // Only rebuilt when something changed: replacing buttons under the pointer loses clicks, and
+      // would reset an Invite button back from "Invited".
+      const tabs = [['friends', `Friends (${friends.length})`], ['online', 'Online now'], ['requests', `Requests${incoming ? ` (${incoming})` : ''}`]]
         .map(([k, l]) => `<button data-ft="${k}" class="${this.friendsTab === k ? 'on' : ''}">${l}</button>`).join('');
-      m.querySelectorAll('[data-ft]').forEach((b) => { b.onclick = () => { this.friendsTab = b.dataset.ft; draw(); }; });
+      if (tabs !== lastTabs) {
+        lastTabs = tabs;
+        m.querySelector('#fr-tabs').innerHTML = tabs;
+        m.querySelectorAll('[data-ft]').forEach((b) => { b.onclick = () => { this.friendsTab = b.dataset.ft; draw(); }; });
+      }
       const statusOf = (p) => (p.match ? `${MODES[p.match.mode]?.name || 'In a match'} on ${MAPS[p.match.map]?.name || ''}${p.match.variant && p.match.variant !== 'day' ? ` (${variantName(MAPS[p.match.map], p.match.variant)})` : ''}` : p.status === 'menu' ? 'In the menu' : p.status || 'Online');
       const actions = (id, p) => `${p?.match && !p.match.ranked ? `<button class="btn small" data-watch="${esc(id)}">Watch</button>` : ''}
         ${p ? (inParty.has(id) ? '<span class="m-tagline">In your party</span>' : `<button class="btn small primary" data-inv="${esc(id)}">Invite</button>`) : ''}`;
@@ -529,9 +536,11 @@ export class UI {
           ${f.incoming ? `<button class="btn small primary" data-acc="${esc(f.id)}">Accept</button><button class="btn small ghost" data-dec="${esc(f.id)}">Decline</button>` : `<button class="btn small ghost" data-rm="${esc(f.id)}">Cancel</button>`}</div>`).join('')
           : '<p class="m-empty">No friend requests.</p>';
       }
+      if (html === lastHtml) return;
+      lastHtml = html;
       box.innerHTML = html;
       const find = (id) => online.get(id);
-      box.querySelectorAll('[data-inv]').forEach((b) => { b.onclick = () => { const p = find(b.dataset.inv); if (p) party.invite(p); b.disabled = true; b.textContent = 'Invited'; }; });
+      box.querySelectorAll('[data-inv]').forEach((b) => { b.onclick = () => { const p = find(b.dataset.inv); if (p) party.invite(p); b.disabled = true; b.textContent = 'Invited'; setTimeout(() => { lastHtml = ''; draw(); }, 5000); }; });
       box.querySelectorAll('[data-watch]').forEach((b) => { b.onclick = () => { const p = find(b.dataset.watch); m.remove(); if (p?.match) app.spectate(p.match); }; });
       box.querySelectorAll('[data-prof]').forEach((b) => { b.onclick = () => this.profileModal(b.dataset.prof); });
       box.querySelectorAll('[data-rm]').forEach((b) => { b.onclick = () => { b.disabled = true; app.removeFriend(b.dataset.rm); }; });

@@ -314,7 +314,7 @@
 .m-search { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .pm-card { display: flex; align-items: center; gap: 12px; padding: 16px 18px; background-size: cover; background-position: center; border: 1px solid var(--m-faint); }
 .toast { font-family: var(--m-body); background: var(--m-ink); color: var(--m-bone); border-radius: 0; display: flex; flex-direction: column; gap: 8px; }
-.toast-actions { display: flex; gap: 6px; }
+.toast-actions { display: flex; gap: 6px; pointer-events: auto; }
 
 /* ───────────── banners, training, admin nav ───────────── */
 .m-banners { grid-area: stage; align-self: start; display: flex; flex-direction: column; gap: 6px; margin: 10px 16px 0; z-index: 3; pointer-events: none; min-width: 0; }
