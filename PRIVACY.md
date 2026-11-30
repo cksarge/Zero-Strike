@@ -16,7 +16,7 @@ This Privacy Policy explains what information Zero Strike (the "Game"), made and
 
 - Your email address and username.
 - Your password, which is stored hashed by our account provider. We never see it.
-- When you agreed to these documents and when your account was created.
+- When you agreed to these documents, when your account was created and when you were last active.
 
 **When you play while signed in**
 
@@ -55,7 +55,7 @@ Settings, keybinds, guest stats and progress, saved replays (apart from the revi
 - **Moderators**: the admin can let trusted players help moderate. Depending on what they're allowed to do, moderators can see reports, anti-cheat flags, review replays, match records, moderation history, accounts that have played on the same device, and who voted for what in polls, and they can message the admin about players. Only the admin sees email addresses.
 - **Other players** see your username, operator, cosmetics, level, rank, rating, stats, achievements, clan and the maps you upload. Friends can see when you're online and what you're playing. Chat goes to the players in your lobby or match. Players in an online match with you may also see your IP address (see section 2).
 - **Service providers** that run the Game for us:
-  - Supabase (database, accounts, emails and realtime multiplayer, hosted in the United States).
+  - Supabase (database, accounts, emails, matchmaking, parties and setting up online match connections, hosted in the United States).
   - GitHub Pages (hosts the website) and GitHub's public API (the latest-version link in the menu).
   - jsDelivr (delivers the 3D and database code libraries).
   - Cloudflare Turnstile, when turned on, to stop bots at sign-in and sign-up.

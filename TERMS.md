@@ -1,6 +1,6 @@
 # Terms of Service
 
-**Effective November 24, 2026**
+**Effective November 30, 2026**
 
 These Terms of Service ("Terms") are an agreement between you and Carter K ("we", "us"), who makes and runs Zero Strike (the "Game"), including the website at zerostrike.carterscoding.com, player accounts, online matches and every other feature the Game offers. By creating an account, or by playing or otherwise using the Game, you agree to these Terms and to the [Privacy Policy](PRIVACY.md). If you don't agree, don't use the Game.
 
@@ -27,6 +27,7 @@ You agree not to:
 - Spam, advertise, or share other people's personal information.
 - Make new accounts to get around a ban, mute or other penalty.
 - Attack, overload, scrape, reverse-engineer for the purpose of attacking, or try to get unauthorized access to the Game, its servers, its database or other players' accounts.
+- Use the Game's services, such as its relay servers and the logins the Game gets for them, for anything other than playing the Game.
 - Use the Game in any way that breaks the law.
 
 ## 4. Moderation and enforcement
