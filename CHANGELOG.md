@@ -1,6 +1,10 @@
 # Changelog
 
-### 4.18.0 · 2026-11-30
+### 4.19.0 · 2026-11-30
+
+- Settings → Online connection → **Test connection** checks how your online matches will connect on the network you're on: direct to other players, through the relay (for networks like school Wi-Fi that block direct connections), or via the game's server. It also shows the relay's round-trip time
+
+### 4.18.0 · 2026-11-30 · [f728fb6](https://github.com/cksarge/Zero-Strike/commit/f728fb6)
 
 - Online matches now connect players' games directly to each other (or through a relay when a network, like school Wi-Fi, blocks that), instead of sending everything through the game's server. Matches should feel a little more responsive, and the server is far less likely to run out of its monthly allowance
 - The scoreboard (Tab) shows how your game is connected to the others: direct, relay or via server

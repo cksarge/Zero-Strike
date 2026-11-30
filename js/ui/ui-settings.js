@@ -3,6 +3,7 @@ import { setVolume, initAudio } from '../engine/audio.js';
 import { applyPadSettings, padHelp } from '../engine/gamepad.js';
 import { buildCrosshair, layoutCrosshair } from './crosshair.js';
 import { offlineSupported, enableOffline, disableOffline } from '../net/offline.js';
+import { testConnection } from '../net/p2p.js';
 import { PALETTES, applyAccess } from './access.js';
 import { FOCUS } from './ui-shared.js';
 
@@ -65,6 +66,9 @@ export class SettingsScreen {
         <span>Save the game for offline play</span>${toggle('offlineMode')}
       </div>
       <p class="m-sub small" id="offline-note">${offlineSupported() ? 'Downloads the game (about 3.5 MB) so bot matches and the Training Range work without internet. Online play, accounts and stats still need a connection. Off by default; turning it off removes the saved copy.' : 'Your browser doesn’t support offline play.'}</p>
+      <h2 class="m-h2">Online connection</h2>
+      <div class="row" style="gap:10px;align-items:center"><button class="btn small" data-nettest>Test connection</button><span class="m-sub small" id="net-status"></span></div>
+      <div class="m-sub small" id="net-result" style="margin-top:8px">Checks how your online matches will connect on this network: <b>direct</b> to other players (fastest), through the <b>relay</b> (for networks like school Wi-Fi that block direct connections), or <b>via server</b> (the backup when neither works).</div>
       <h2 class="m-h2">Controller</h2>
       <div class="settings-grid">
         <span>Look sensitivity</span>${range('padSens', 0.2, 3, 0.05, (v) => (+v).toFixed(2))}
@@ -148,6 +152,7 @@ export class SettingsScreen {
       apply({ [t.dataset.toggle]: t.checked }, GRAPHICS.has(t.dataset.toggle));
       if (t.dataset.toggle === 'menuScene' && !app.game) { if (t.checked) this.stage(null, FOCUS[this.tab] || 'play'); else app.menuScene?.stop(); }
     }; });
+    root.querySelector('[data-nettest]')?.addEventListener('click', (e) => this.runNetTest(root, e.currentTarget));
     root.querySelectorAll('[data-ch]').forEach((sw) => { sw.onclick = () => { apply({ crosshairColor: sw.dataset.ch }); root.querySelectorAll('[data-ch]').forEach((x) => x.classList.toggle('sel', x === sw)); }; });
     root.querySelectorAll('[data-color]').forEach((c) => { c.oninput = () => apply({ [c.dataset.color]: c.value }); });
     // Crosshair preview: background choice and a short burst showing how it spreads when firing.
@@ -168,6 +173,35 @@ export class SettingsScreen {
       };
       requestAnimationFrame(tick);
     });
+  }
+
+  // Settings → Online connection → Test connection (net/p2p.js testConnection).
+  async runNetTest(root, btn) {
+    const status = root.querySelector('#net-status'), out = root.querySelector('#net-result');
+    if (!this.app.api?.sb) { out.textContent = 'Online play isn’t available right now (offline, or the game couldn’t reach its server).'; return; }
+    btn.disabled = true;
+    status.textContent = 'Testing… (up to 20 seconds)';
+    try {
+      const r = await testConnection(this.app.api.sb);
+      const via = r.relayVia ? ` over ${r.relayVia.toUpperCase()}` : '';
+      const relay = {
+        works: `Relay: works (${r.relayMs} ms round trip${via}).`,
+        blocked: 'Relay: couldn’t connect. This network blocks it too.',
+        signedout: 'Relay: sign in to test it (the relay is for signed-in players).',
+        unavailable: 'Relay: not available right now.',
+      }[r.relay];
+      const verdict = r.noWebRTC
+        ? '<b>Result: via server.</b> This browser doesn’t support direct connections, so your matches go through the game’s server. They still work normally.'
+        : r.verdict === 'direct'
+          ? '<b>Result: direct.</b> This network allows direct connections, so you connect straight to other players whose networks allow it too, and through the relay to anyone whose network doesn’t.'
+          : r.verdict === 'relay'
+            ? '<b>Result: relay.</b> This network blocks direct connections, so your matches go through the relay. They play just as well.'
+            : '<b>Result: via server.</b> Neither a direct connection nor the relay works here, so your matches go through the game’s server. They still work normally.';
+      out.innerHTML = `${verdict}<br>Direct: ${r.direct ? 'allowed on this network.' : 'blocked on this network.'}<br>${relay}`;
+      status.textContent = '';
+    } catch {
+      status.textContent = 'The test couldn’t run. Try again.';
+    } finally { btn.disabled = false; }
   }
 
   // Settings → Offline play: installs or removes the service worker and the saved copy of the game.

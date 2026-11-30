@@ -25,32 +25,97 @@ const HEARD_MS = 15000;    // someone heard from on the room this recently count
 export const p2pSupported = () => typeof RTCPeerConnection !== 'undefined';
 
 // ICE servers: Cloudflare's STUN and TURN from the Edge Function, or plain STUN without it.
+// status: 'turn' (relay logins in hand), 'signedout' (relay logins are for signed-in players) or 'error'.
 let ice = null;
-async function iceServers(sb) {
-  if (ice && Date.now() < ice.until) return ice.servers;
-  let servers = STUN, until = Date.now() + 5 * 60 * 1000; // no TURN: ask again in 5 minutes
+async function iceServers(sb, fresh = false) {
+  if (ice && !fresh && Date.now() < ice.until) return ice.servers;
+  let servers = STUN, until = Date.now() + 5 * 60 * 1000, status = 'error'; // no TURN: ask again in 5 minutes
   try {
     const { data } = await sb.auth.getSession();
-    if (data?.session) {
+    if (!data?.session) status = 'signedout';
+    else {
       const timeout = new Promise((resolve) => setTimeout(() => resolve({ error: 'timeout' }), 5000));
       const res = await Promise.race([sb.functions.invoke('turn-credentials', { body: {} }), timeout]);
       const list = res?.data?.iceServers;
       if (!res.error && Array.isArray(list) && list.length) {
         servers = list;
+        status = 'turn';
         until = Date.now() + Math.max(60, (res.data.ttl || 3600) / 2) * 1000; // refresh at half its life
       }
     }
   } catch { /* plain STUN */ }
-  ice = { servers, until };
+  ice = { servers, until, status };
   return servers;
 }
 
-function gathered(pc) {
+// ───────── Settings → Test connection ─────────
+// A browser can't try a direct connection without another player, so the test checks what one needs:
+// whether this network lets the game reach the STUN servers (the outside address direct connections are
+// made with), and whether a real connection through the TURN relay works, by connecting this browser to
+// itself through it. Resolves { direct, relay, relayMs, relayVia, verdict } where relay is 'works',
+// 'blocked', 'signedout' or 'unavailable' and verdict is 'direct', 'relay' or 'server'.
+export async function testConnection(sb) {
+  if (!p2pSupported()) return { direct: false, relay: 'unavailable', verdict: 'server', noWebRTC: true };
+  const servers = await iceServers(sb, true), status = ice.status;
+  const types = await candidateTypes(servers);
+  const direct = types.has('srflx') || types.has('prflx');
+  let relay = status === 'turn' ? 'blocked' : status === 'signedout' ? 'signedout' : 'unavailable', relayMs = null, relayVia = null;
+  if (status === 'turn') {
+    const r = await relayLoopback(servers);
+    if (r) { relay = 'works'; relayMs = r.ms; relayVia = r.via; }
+  }
+  return { direct, relay, relayMs, relayVia, verdict: direct ? 'direct' : relay === 'works' ? 'relay' : 'server' };
+}
+
+async function candidateTypes(servers) {
+  const pc = new RTCPeerConnection({ iceServers: servers }), types = new Set();
+  pc.onicecandidate = (e) => {
+    const c = e.candidate;
+    if (c) types.add(c.type || (/ typ (\w+)/.exec(c.candidate) || [])[1]);
+  };
+  try {
+    pc.createDataChannel('t');
+    await pc.setLocalDescription(await pc.createOffer());
+    await gathered(pc, 5000);
+  } catch { /* whatever was found */ }
+  pc.close();
+  return types;
+}
+
+// Two connections in this page, allowed to use only the relay. Resolves { ms, via } or null.
+async function relayLoopback(servers) {
+  const cfg = { iceServers: servers, iceTransportPolicy: 'relay' };
+  const a = new RTCPeerConnection(cfg), b = new RTCPeerConnection(cfg);
+  a.onicecandidate = (e) => { if (e.candidate) b.addIceCandidate(e.candidate).catch(() => null); };
+  b.onicecandidate = (e) => { if (e.candidate) a.addIceCandidate(e.candidate).catch(() => null); };
+  b.ondatachannel = (e) => { e.channel.onmessage = (m) => e.channel.send(m.data); }; // echo
+  const dc = a.createDataChannel('t');
+  try {
+    const opened = new Promise((resolve, reject) => { dc.onopen = resolve; setTimeout(() => reject(new Error('timeout')), 10000); });
+    await a.setLocalDescription(await a.createOffer());
+    await b.setRemoteDescription(a.localDescription);
+    await b.setLocalDescription(await b.createAnswer());
+    await a.setRemoteDescription(b.localDescription);
+    await opened;
+    const times = [];
+    for (let i = 0; i < 3; i++) {
+      const t0 = performance.now();
+      await new Promise((resolve, reject) => { dc.onmessage = resolve; dc.send('ping'); setTimeout(() => reject(new Error('timeout')), 5000); });
+      times.push(performance.now() - t0);
+    }
+    let via = null;
+    const stats = await a.getStats();
+    stats.forEach((s) => { if (s.type === 'local-candidate' && s.candidateType === 'relay' && s.relayProtocol) via ||= s.relayProtocol; });
+    return { ms: Math.round(Math.min(...times)), via };
+  } catch { return null; } finally { a.close(); b.close(); }
+}
+
+function gathered(pc, ms = GATHER_MS) {
   if (pc.iceGatheringState === 'complete') return Promise.resolve();
   return new Promise((resolve) => {
     const done = () => { clearTimeout(timer); pc.removeEventListener('icegatheringstatechange', check); resolve(); };
     const check = () => { if (pc.iceGatheringState === 'complete') done(); };
-    const timer = setTimeout(done, GATHER_MS);
+    const timer = setTimeout(done, ms);
     pc.addEventListener('icegatheringstatechange', check);
   });
 }

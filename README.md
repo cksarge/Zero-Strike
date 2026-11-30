@@ -89,7 +89,7 @@ The project URL and publishable key are in `js/config.js`.
 - Cloudflare dashboard → **Realtime** → **TURN Server** → **Create** (name it `zero-strike`). Copy the **Turn Token ID** and the **API Token** (the token is shown once).
 - Supabase → **Edge Functions** → **Secrets**: add `CLOUDFLARE_TURN_KEY_ID` (the Turn Token ID) and `CLOUDFLARE_TURN_API_TOKEN` (the API Token).
 - The `turn-credentials` Edge Function (`supabase/functions/turn-credentials/index.ts`) hands signed-in players 4-hour TURN logins. Deploy it with **Verify JWT off** (it checks the player's session itself).
-- In a match, the scoreboard (Tab) shows each connection as direct, relay or via server.
+- In a match, the scoreboard (Tab) shows each connection as direct, relay or via server. Settings → Online connection → **Test connection** checks a network without a match: whether it allows direct connections, and a real round trip through the relay.
 
 ## Run locally
 
